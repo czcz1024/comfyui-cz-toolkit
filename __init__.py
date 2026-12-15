@@ -11,6 +11,8 @@ from .nodes_music3_prompt_builder import Music3PromptBuilder
 from .nodes_music3_output_parser import Music3OutputParser
 from .nodes_h3_prompt_formatter import H3PromptFormatter
 from .nodes_quantfunc_lora import QuantFuncLoRAStackLoader, QuantFuncLoRAConvert
+from .remove_mosaic import NODE_CLASS_MAPPINGS as _RM_CLASS
+from .remove_mosaic import NODE_DISPLAY_NAME_MAPPINGS as _RM_DISPLAY
 
 from aiohttp import web
 import server
@@ -56,6 +58,7 @@ _LEGACY_NODE_CLASS_MAPPINGS = {
     node_id("H3PromptFormatter"): H3PromptFormatter,
     node_id("QuantFuncLoRAStackLoader"): QuantFuncLoRAStackLoader,
     node_id("QuantFuncLoRAConvert"): QuantFuncLoRAConvert,
+    **_RM_CLASS,
 }
 
 _LEGACY_DISPLAY_NAME_MAPPINGS = {
@@ -74,6 +77,7 @@ _LEGACY_DISPLAY_NAME_MAPPINGS = {
     node_id("H3PromptFormatter"): "H3 提示词排版台",
     node_id("QuantFuncLoRAStackLoader"): "QuantFunc LoRA 批处理(自动转换)",
     node_id("QuantFuncLoRAConvert"): "QuantFunc LoRA 单文件(自动转换)",
+    **_RM_DISPLAY,
 }
 
 WEB_DIRECTORY = "./web"

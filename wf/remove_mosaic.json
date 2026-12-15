@@ -1,0 +1,1948 @@
+{
+  "id": "0e6345ba-b76b-4935-8770-65756332f79a",
+  "revision": 0,
+  "last_node_id": 27,
+  "last_link_id": 50,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "cz-removeMosaic-detect",
+      "pos": [
+        2240,
+        5070
+      ],
+      "size": [
+        270,
+        220
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "片段",
+          "type": "MOSAIC_SPANS",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "片段数",
+          "type": "INT",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "预览",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "cz-removeMosaic-detect",
+        "aaaliceControlHostId": "host_689a09ee-c1b3-4d23-ab95-10f0a3861963"
+      },
+      "widgets_values": [
+        "kukkiri 修复检测",
+        "",
+        true,
+        0.35,
+        "标准",
+        true
+      ],
+      "widgets_values_named": {
+        "model": "kukkiri 修复检测",
+        "weights": "",
+        "follow_threshold": true,
+        "threshold": 0.35,
+        "sensitivity": "标准",
+        "low_resolution": true
+      }
+    },
+    {
+      "id": 2,
+      "type": "cz-removeMosaic-pickSpan",
+      "pos": [
+        2610,
+        5090
+      ],
+      "size": [
+        270,
+        120
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 27
+        },
+        {
+          "name": "spans",
+          "type": "MOSAIC_SPANS",
+          "link": 1
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "段画面",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "段遮罩",
+          "type": "MASK",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "段起点",
+          "type": "INT",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "段帧数",
+          "type": "INT",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "cz-removeMosaic-pickSpan",
+        "aaaliceControlHostId": "host_69a83269-4144-4354-b19b-04b2a68e151d"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      }
+    },
+    {
+      "id": 3,
+      "type": "cz-removeMosaic-cutWindows",
+      "pos": [
+        2970,
+        5090
+      ],
+      "size": [
+        270,
+        170
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "frames",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "masks",
+          "type": "MASK",
+          "link": 4
+        },
+        {
+          "name": "start",
+          "type": "INT",
+          "link": 5
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "窗数组",
+          "type": "MOSAIC_WINDOWS",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "窗数",
+          "type": "INT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "cz-removeMosaic-cutWindows",
+        "aaaliceControlHostId": "host_56cc5afd-47e3-4b7d-9cf6-4567f7a10a68"
+      },
+      "widgets_values": [
+        81,
+        16,
+        true
+      ],
+      "widgets_values_named": {
+        "window": 81,
+        "overlap": 16,
+        "merge_tail": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "cz-removeMosaic-pickWindow",
+      "pos": [
+        3400,
+        5330
+      ],
+      "size": [
+        270,
+        120
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 39
+        },
+        {
+          "name": "windows",
+          "type": "MOSAIC_WINDOWS",
+          "link": 2
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "窗画面",
+          "type": "IMAGE",
+          "links": [
+            15,
+            43
+          ]
+        },
+        {
+          "name": "窗遮罩",
+          "type": "MASK",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "帧起点",
+          "type": "INT",
+          "links": [
+            46
+          ]
+        },
+        {
+          "name": "帧数",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "cz-removeMosaic-pickWindow",
+        "aaaliceControlHostId": "host_497fd8ab-8d40-4d0f-ae7b-6f867e7e484c"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      }
+    },
+    {
+      "id": 5,
+      "type": "easy forLoopStart",
+      "pos": [
+        3410,
+        5090
+      ],
+      "size": [
+        270,
+        118
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "initial_value1",
+          "shape": 7,
+          "type": "*",
+          "link": 38
+        },
+        {
+          "name": "total",
+          "type": "INT",
+          "widget": {
+            "name": "total"
+          },
+          "link": 7
+        },
+        {
+          "name": "initial_value2",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "shape": 5,
+          "type": "FLOW_CONTROL",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "value1",
+          "type": "*",
+          "links": [
+            39,
+            44
+          ]
+        },
+        {
+          "name": "value2",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "8730ffd14044ee9392db3b192646266576bc67df",
+        "Node name for S&R": "easy forLoopStart",
+        "aaaliceControlHostId": "host_87023f74-7737-4b56-952c-ad97c8b7168e"
+      },
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "total": 1
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 6,
+      "type": "easy forLoopStart",
+      "pos": [
+        2540,
+        4860
+      ],
+      "size": [
+        270,
+        118
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "initial_value1",
+          "shape": 7,
+          "type": "*",
+          "link": 36
+        },
+        {
+          "name": "total",
+          "type": "INT",
+          "widget": {
+            "name": "total"
+          },
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "shape": 5,
+          "type": "FLOW_CONTROL",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "value1",
+          "type": "*",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "8730ffd14044ee9392db3b192646266576bc67df",
+        "Node name for S&R": "easy forLoopStart",
+        "aaaliceControlHostId": "host_0c56cd1c-8ae9-4f10-8b34-16d707c344e4"
+      },
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "total": 1
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 7,
+      "type": "easy forLoopEnd",
+      "pos": [
+        6780,
+        5120
+      ],
+      "size": [
+        170,
+        66
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "flow",
+          "shape": 5,
+          "type": "FLOW_CONTROL",
+          "link": 11
+        },
+        {
+          "name": "initial_value1",
+          "shape": 7,
+          "type": "*",
+          "link": 40
+        },
+        {
+          "name": "initial_value2",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value1",
+          "type": "*",
+          "links": [
+            41
+          ]
+        },
+        {
+          "name": "value2",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "8730ffd14044ee9392db3b192646266576bc67df",
+        "Node name for S&R": "easy forLoopEnd",
+        "aaaliceControlHostId": "host_cff961ac-73d6-489a-82ca-cb2b9e674895"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 8,
+      "type": "easy forLoopEnd",
+      "pos": [
+        7120,
+        4960
+      ],
+      "size": [
+        170,
+        66
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "flow",
+          "shape": 5,
+          "type": "FLOW_CONTROL",
+          "link": 12
+        },
+        {
+          "name": "initial_value1",
+          "shape": 7,
+          "type": "*",
+          "link": 41
+        },
+        {
+          "name": "initial_value2",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value1",
+          "type": "*",
+          "links": [
+            42
+          ]
+        },
+        {
+          "name": "value2",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "8730ffd14044ee9392db3b192646266576bc67df",
+        "Node name for S&R": "easy forLoopEnd",
+        "aaaliceControlHostId": "host_947e36f7-2196-4555-82cd-007f06fbaee1"
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 9,
+      "type": "MVEx_MaskCleanup",
+      "pos": [
+        3730,
+        5480
+      ],
+      "size": [
+        270,
+        160
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "masks",
+          "type": "MASK",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "masks",
+          "type": "MASK",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "maskvidexperiments",
+        "ver": "c32ed8c17e6fe892a174ebf25fe98b1317de97fb",
+        "Node name for S&R": "MVEx_MaskCleanup",
+        "aaaliceControlHostId": "host_e170a704-902a-4da8-9d36-6fc3ca38addf"
+      },
+      "widgets_values": [
+        0.5,
+        "shrink_grow",
+        4,
+        1,
+        4
+      ],
+      "widgets_values_named": {
+        "threshold": 0.5,
+        "method": "shrink_grow",
+        "method.shrink": 4,
+        "method.min_frames": 1,
+        "edge_grow": 4
+      }
+    },
+    {
+      "id": 10,
+      "type": "MVEx_SubjectCrop",
+      "pos": [
+        4120,
+        5330
+      ],
+      "size": [
+        290,
+        310
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "original_images",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "masks",
+          "type": "MASK",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cropped_images",
+          "type": "IMAGE",
+          "links": [
+            17,
+            16
+          ]
+        },
+        {
+          "name": "cropped_masks",
+          "type": "MASK",
+          "links": [
+            19,
+            25
+          ]
+        },
+        {
+          "name": "bboxes",
+          "type": "BOUNDING_BOX",
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "debug",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "maskvidexperiments",
+        "ver": "c32ed8c17e6fe892a174ebf25fe98b1317de97fb",
+        "Node name for S&R": "MVEx_SubjectCrop",
+        "aaaliceControlHostId": "host_2784f9bc-aa4b-4ec5-8f94-90319a67dff5"
+      },
+      "widgets_values": [
+        "tracked",
+        1.5,
+        "firm",
+        "stillness",
+        0,
+        false,
+        32,
+        0,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "mode": "tracked",
+        "mode.crop_scale": 1.5,
+        "mode.padding": "firm",
+        "mode.prefer": "stillness",
+        "mode.aspect_ratio": 0,
+        "mode.seamless_loop": false,
+        "divisible_by": 32,
+        "upscale_megapixels": 0,
+        "resize_method": "auto"
+      }
+    },
+    {
+      "id": 12,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        4720,
+        5510
+      ],
+      "size": [
+        400,
+        350
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 31
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 29
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 30
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "ref_videos.ref_video_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            21,
+            32
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo",
+        "aaaliceControlHostId": "host_b23a07ae-6c30-4558-922b-febe25182cc5"
+      },
+      "widgets_values": [
+        "",
+        1344,
+        768,
+        124,
+        "match"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 1344,
+        "height": 768,
+        "length": 124,
+        "ref_image_size": "match"
+      }
+    },
+    {
+      "id": 13,
+      "type": "VAEEncode",
+      "pos": [
+        4560,
+        5290
+      ],
+      "size": [
+        140,
+        50
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAEEncode",
+        "aaaliceControlHostId": "host_b905cbaf-0e1b-41a7-8462-72084e815c4c"
+      }
+    },
+    {
+      "id": 14,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        4790,
+        5350
+      ],
+      "size": [
+        190,
+        50
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "SetLatentNoiseMask",
+        "aaaliceControlHostId": "host_ef2a7542-3933-46f1-8b4e-0348327fc992"
+      }
+    },
+    {
+      "id": 15,
+      "type": "KSampler",
+      "pos": [
+        5450,
+        5340
+      ],
+      "size": [
+        270,
+        270
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 34
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 21
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 33
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "KSampler",
+        "aaaliceControlHostId": "host_f55b898d-a2ea-49ed-aaa8-4031ae320a76"
+      },
+      "widgets_values": [
+        0,
+        "randomize",
+        20,
+        8,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "steps": 20,
+        "cfg": 8,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 16,
+      "type": "VAEDecode",
+      "pos": [
+        5820,
+        5340
+      ],
+      "size": [
+        140,
+        50
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 22
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAEDecode",
+        "aaaliceControlHostId": "host_c2bcb93d-8a91-4427-b66e-0dea5673492c"
+      }
+    },
+    {
+      "id": 17,
+      "type": "MVEx_SubjectUncrop",
+      "pos": [
+        6050,
+        5380
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "cropped_images",
+          "type": "IMAGE",
+          "link": 23
+        },
+        {
+          "name": "original_images",
+          "type": "IMAGE",
+          "link": 43
+        },
+        {
+          "name": "bboxes",
+          "shape": 7,
+          "type": "BOUNDING_BOX",
+          "link": 24
+        },
+        {
+          "name": "cropped_masks",
+          "shape": 7,
+          "type": "MASK",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "maskvidexperiments",
+        "ver": "c32ed8c17e6fe892a174ebf25fe98b1317de97fb",
+        "Node name for S&R": "MVEx_SubjectUncrop",
+        "aaaliceControlHostId": "host_bbf88d75-57b1-4af8-b2e0-25abda71ebcd"
+      },
+      "widgets_values": [
+        16,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "feather": 16,
+        "resize_method": "auto"
+      }
+    },
+    {
+      "id": 18,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        1930,
+        4910
+      ],
+      "size": [
+        270,
+        464.71856287425146
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26,
+            27,
+            36
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_LoadVideo",
+        "aaaliceControlHostId": "host_cc292957-dda0-4a9f-afb1-98cd22fa36e8"
+      },
+      "widgets_values": {
+        "video": "1开场.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "1开场.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 0,
+            "skip_first_frames": 0,
+            "select_every_nth": 1
+          }
+        }
+      },
+      "widgets_values_named": {
+        "video": "1开场.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "1开场.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 0,
+            "skip_first_frames": 0,
+            "select_every_nth": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": "VAELoader",
+      "pos": [
+        4090,
+        5720
+      ],
+      "size": [
+        270,
+        60
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            28,
+            29,
+            35,
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAELoader",
+        "aaaliceControlHostId": "host_832c10c3-8703-4676-a1e1-8f7ba7341adb"
+      },
+      "widgets_values": [
+        "animevae.pt"
+      ],
+      "widgets_values_named": {
+        "vae_name": "animevae.pt"
+      }
+    },
+    {
+      "id": 20,
+      "type": "VAELoader",
+      "pos": [
+        4100,
+        5850
+      ],
+      "size": [
+        270,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAELoader",
+        "aaaliceControlHostId": "host_d513df8d-7179-493c-9647-04d3075b7f2e"
+      },
+      "widgets_values": [
+        "animevae.pt"
+      ],
+      "widgets_values_named": {
+        "vae_name": "animevae.pt"
+      }
+    },
+    {
+      "id": 21,
+      "type": "CLIPLoader",
+      "pos": [
+        4080,
+        5970
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "CLIPLoader",
+        "aaaliceControlHostId": "host_41ae3494-21c1-4749-ad8d-de5d9b34f787"
+      },
+      "widgets_values": [
+        "qwen3-vl-4b-heretic_int4.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3-vl-4b-heretic_int4.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 22,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        5180,
+        5590
+      ],
+      "size": [
+        210,
+        30
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "ConditioningZeroOut",
+        "aaaliceControlHostId": "host_a2a10e7c-9d3b-4248-ac8b-1cceb96b094c"
+      }
+    },
+    {
+      "id": 23,
+      "type": "UNETLoader",
+      "pos": [
+        4780,
+        5180
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "UNETLoader",
+        "aaaliceControlHostId": "host_e370bc1a-0d94-4eb5-9f41-58271614afec"
+      },
+      "widgets_values": [
+        null,
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": null,
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 25,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        7400,
+        4990
+      ],
+      "size": [
+        226.5500030517578,
+        238
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 42
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_VideoCombine",
+        "aaaliceControlHostId": "host_d9c9598a-3d89-42f4-8dd5-180c720e338c"
+      },
+      "widgets_values": {
+        "frame_rate": 8,
+        "loop_count": 0,
+        "filename_prefix": "AnimateDiff",
+        "format": "image/gif",
+        "pingpong": false,
+        "save_output": false,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {}
+        }
+      },
+      "widgets_values_named": {
+        "frame_rate": 8,
+        "loop_count": 0,
+        "filename_prefix": "AnimateDiff",
+        "format": "image/gif",
+        "pingpong": false,
+        "save_output": false,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": 26,
+      "type": "MVEx_MaskToLatentSpace",
+      "pos": [
+        4560,
+        5560
+      ],
+      "size": [
+        270,
+        190
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "masks",
+          "type": "MASK",
+          "link": 19
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "maskvidexperiments",
+        "ver": "c32ed8c17e6fe892a174ebf25fe98b1317de97fb",
+        "Node name for S&R": "MVEx_MaskToLatentSpace"
+      },
+      "widgets_values": [
+        "auto",
+        "max",
+        "max",
+        20,
+        0,
+        "both"
+      ],
+      "widgets_values_named": {
+        "compression": "auto",
+        "spatial_method": "max",
+        "temporal_method": "max",
+        "grow_spatial": 20,
+        "grow_temporal": 0,
+        "grow_temp_mode": "both"
+      }
+    },
+    {
+      "id": 27,
+      "type": "ReplaceImagesInBatch",
+      "pos": [
+        6400,
+        5380
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "start_index",
+          "type": "INT",
+          "widget": {
+            "name": "start_index"
+          },
+          "link": 46
+        },
+        {
+          "name": "original_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 44
+        },
+        {
+          "name": "replacement_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            40
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "Node name for S&R": "ReplaceImagesInBatch"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "start_index": 0
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      1,
+      "MOSAIC_SPANS"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      1,
+      "MOSAIC_WINDOWS"
+    ],
+    [
+      3,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      2,
+      1,
+      3,
+      1,
+      "MASK"
+    ],
+    [
+      5,
+      2,
+      2,
+      3,
+      2,
+      "INT"
+    ],
+    [
+      6,
+      2,
+      3,
+      3,
+      3,
+      "INT"
+    ],
+    [
+      7,
+      3,
+      1,
+      5,
+      1,
+      "INT"
+    ],
+    [
+      8,
+      5,
+      1,
+      4,
+      2,
+      "INT"
+    ],
+    [
+      9,
+      1,
+      1,
+      6,
+      1,
+      "INT"
+    ],
+    [
+      10,
+      6,
+      1,
+      2,
+      2,
+      "INT"
+    ],
+    [
+      11,
+      5,
+      0,
+      7,
+      0,
+      "FLOW_CONTROL"
+    ],
+    [
+      12,
+      6,
+      0,
+      8,
+      0,
+      "FLOW_CONTROL"
+    ],
+    [
+      13,
+      4,
+      1,
+      9,
+      0,
+      "MASK"
+    ],
+    [
+      14,
+      9,
+      0,
+      10,
+      1,
+      "MASK"
+    ],
+    [
+      15,
+      4,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      10,
+      0,
+      12,
+      4,
+      "IMAGE"
+    ],
+    [
+      17,
+      10,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      13,
+      0,
+      14,
+      0,
+      "LATENT"
+    ],
+    [
+      19,
+      10,
+      1,
+      26,
+      0,
+      "MASK"
+    ],
+    [
+      20,
+      14,
+      0,
+      15,
+      3,
+      "LATENT"
+    ],
+    [
+      21,
+      12,
+      0,
+      15,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      22,
+      15,
+      0,
+      16,
+      0,
+      "LATENT"
+    ],
+    [
+      23,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      10,
+      2,
+      17,
+      2,
+      "BOUNDING_BOX"
+    ],
+    [
+      25,
+      10,
+      1,
+      17,
+      3,
+      "MASK"
+    ],
+    [
+      26,
+      18,
+      0,
+      1,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      18,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      28,
+      19,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      29,
+      19,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      30,
+      20,
+      0,
+      12,
+      2,
+      "VAE"
+    ],
+    [
+      31,
+      21,
+      0,
+      12,
+      0,
+      "CLIP"
+    ],
+    [
+      32,
+      12,
+      0,
+      22,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      33,
+      22,
+      0,
+      15,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      23,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      35,
+      19,
+      0,
+      16,
+      1,
+      "VAE"
+    ],
+    [
+      36,
+      18,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      6,
+      2,
+      5,
+      0,
+      "*"
+    ],
+    [
+      39,
+      5,
+      2,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      40,
+      27,
+      0,
+      7,
+      1,
+      "IMAGE"
+    ],
+    [
+      41,
+      7,
+      0,
+      8,
+      1,
+      "*"
+    ],
+    [
+      42,
+      8,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      4,
+      0,
+      17,
+      1,
+      "IMAGE"
+    ],
+    [
+      44,
+      5,
+      2,
+      27,
+      1,
+      "IMAGE"
+    ],
+    [
+      45,
+      17,
+      0,
+      27,
+      2,
+      "IMAGE"
+    ],
+    [
+      46,
+      4,
+      2,
+      27,
+      0,
+      "INT"
+    ],
+    [
+      49,
+      26,
+      0,
+      14,
+      1,
+      "MASK"
+    ],
+    [
+      50,
+      19,
+      0,
+      26,
+      1,
+      "VAE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "aaaliceSidebar": {
+      "version": 4,
+      "pages": []
+    },
+    "ds": {
+      "scale": 0.7643293085496567,
+      "offset": [
+        -4938.469524125551,
+        -4694.444785164787
+      ]
+    },
+    "frontendVersion": "1.53.6",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "15": 0
+  }
+}
