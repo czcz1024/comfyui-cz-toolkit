@@ -16,7 +16,7 @@ git clone https://github.com/czcz1024/comfyui-cz-toolkit.git ComfyUI-CZ-Toolkit
 安装依赖（需要 GPU 版 llama-cpp-python，见下方说明）：
 
 ```bash
-pip install Pillow numpy
+pip install Pillow numpy onnxruntime
 ```
 
 **llama-cpp-python（GPU 版）**
@@ -62,7 +62,7 @@ safetensors 需要本机已安装 `rfdetr`。没有的话节点会提示改用 O
 Jasna 的三个 ONNX 没有单独放在 Hugging Face 上。
 
 - **Jasna v6-large**：[rfdetr-v6-large.onnx](https://github.com/Kruk2/jasna/releases/download/0.1/rfdetr-v6-large.onnx)
-- **Jasna v6**、**Jasna VR**：随 Jasna 安装包内置，在安装目录的 `model_weights` 里，文件名就是 `rfdetr-v6.onnx`、`rfdetr-vr-v1.onnx`，复制过来即可。不要用 `.pt`，这个节点只跑 ONNX。ONNX 需要 `onnxruntime`。
+- **Jasna v6**、**Jasna VR**：随 Jasna 安装包内置，在安装目录的 `model_weights` 里，文件名就是 `rfdetr-v6.onnx`、`rfdetr-vr-v1.onnx`，复制过来即可。不要用 `.pt`，这个节点只跑 ONNX。ONNX 依赖 `onnxruntime`，已经写在 `requirements.txt` 里。有 NVIDIA GPU 时可以改装 `onnxruntime-gpu`，不要和 `onnxruntime` 同时装。
 
 ## LTX 底模和 LoRA
 
@@ -165,6 +165,8 @@ H3 参考素材 ──→ H3 参数包装 ────────────�
 | [ComfyUI-llama_Dapao](https://github.com/paolaoshi/ComfyUI-llama_Dapao) | paolaoshi (大炮) | 本地多模态 llama 推理架构来源 |
 | [comfyui-minimax-h3-prompt-enhancer-T8](https://github.com/T8mars/comfyui-minimax-h3-prompt-enhancer-T8) | T8mars (贞贞/T8) | H3 提示词模板与风格预设参考 |
 | [MiniMax-H3-Prompt-Rewriter-ComfyUI](https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI) | pytraveler | H3 LoRA 重写节点设计参考 |
+| [jasna](https://github.com/Kruk2/jasna) | Kruk2 | 去马赛克流程，以及 RF-DETR 检测权重 |
+| [kukkiri](https://github.com/treehog2/kukkiri) | treehog2 | 开源的 LTX 去马赛克流程、检测权重和修复 LoRA |
 
 ---
 
