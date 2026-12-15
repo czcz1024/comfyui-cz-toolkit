@@ -16,7 +16,7 @@ git clone https://github.com/czcz1024/comfyui-cz-toolkit.git ComfyUI-CZ-Toolkit
 安装依赖（需要 GPU 版 llama-cpp-python，见下方说明）：
 
 ```bash
-pip install Pillow numpy onnxruntime
+pip install Pillow numpy onnxruntime-gpu
 ```
 
 **llama-cpp-python（GPU 版）**
@@ -62,7 +62,7 @@ safetensors 需要本机已安装 `rfdetr`。没有的话节点会提示改用 O
 Jasna 的三个 ONNX 没有单独放在 Hugging Face 上。
 
 - **Jasna v6-large**：[rfdetr-v6-large.onnx](https://github.com/Kruk2/jasna/releases/download/0.1/rfdetr-v6-large.onnx)
-- **Jasna v6**、**Jasna VR**：随 Jasna 安装包内置，在安装目录的 `model_weights` 里，文件名就是 `rfdetr-v6.onnx`、`rfdetr-vr-v1.onnx`，复制过来即可。不要用 `.pt`，这个节点只跑 ONNX。ONNX 依赖 `onnxruntime`，已经写在 `requirements.txt` 里。有 NVIDIA GPU 时可以改装 `onnxruntime-gpu`，不要和 `onnxruntime` 同时装。
+- **Jasna v6**、**Jasna VR**：随 Jasna 安装包内置，在安装目录的 `model_weights` 里，文件名就是 `rfdetr-v6.onnx`、`rfdetr-vr-v1.onnx`，复制过来即可。不要用 `.pt`，这个节点只跑 ONNX。ONNX 依赖 `onnxruntime-gpu`，已经写在 `requirements.txt` 里。不要再装 CPU 版 `onnxruntime`，两个包会抢同一个模块。
 
 ## LTX 底模和 LoRA
 
@@ -154,7 +154,7 @@ H3 参考素材 ──→ H3 参数包装 ────────────�
 
 - ComfyUI（新版前端，支持侧边栏扩展；媒体节点需 V3 API）
 - llama-cpp-python（GPU 版，见安装说明）
-- Pillow、numpy
+- Pillow、numpy、onnxruntime-gpu
 
 ---
 

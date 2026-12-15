@@ -6,5 +6,5 @@
 llama-cpp-python
 Pillow
 numpy
-# Jasna 的 ONNX 检测。有 NVIDIA GPU 时改装 onnxruntime-gpu，不要和这一行同时装。
-onnxruntime
+# Jasna 的 ONNX 检测。这个包装的仍是 onnxruntime 模块，不要再装 CPU 版 onnxruntime。
+onnxruntime-gpu

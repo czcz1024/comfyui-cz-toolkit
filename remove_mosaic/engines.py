@@ -249,7 +249,7 @@ def _onnx_session(path: Path):
     try:
         import onnxruntime as ort
     except ImportError as exc:
-        raise RuntimeError("跑 ONNX 检测需要安装 onnxruntime 或 onnxruntime-gpu。") from exc
+        raise RuntimeError("跑 ONNX 检测需要安装 onnxruntime-gpu。") from exc
     providers = []
     available = ort.get_available_providers()
     if "CUDAExecutionProvider" in available:
